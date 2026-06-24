@@ -158,14 +158,6 @@ export default function App() {
           </button>
         </form>
 
-        {/* Register Link - Smaller */}
-        <p className="text-center text-xs text-gray-600 mt-4">
-          Don't have an account?{' '}
-          <Link to="/register" className="text-blue-600 hover:text-blue-800 font-medium transition-colors duration-200">
-            Register here
-          </Link>
-        </p>
-
         <p className="text-center text-[10px] text-gray-500 mt-4">
           © {new Date().getFullYear()} Santiago Bernabeu RMS. All Rights Reserved.
         </p>
