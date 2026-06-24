@@ -20,12 +20,12 @@ export default function DailyReportForm() {
   const [remainingBalance, setRemainingBalance] = useState(0);
   const [loading, setLoading] = useState(false);
 
-  // Fetch users and categories
+  // Fetch revenue members and expense categories
   useEffect(() => {
     const token = localStorage.getItem("token");
-    const fetchUsers = async () => {
+    const fetchRevenueMembers = async () => {
       try {
-        const res = await axios.get(`${API_BASE_URL}/users`, {
+        const res = await axios.get(`${API_BASE_URL}/revenue-members`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         setUsers(res.data);
@@ -43,7 +43,7 @@ export default function DailyReportForm() {
         console.error(err.response || err);
       }
     };
-    fetchUsers();
+    fetchRevenueMembers();
     fetchCategories();
   }, []);
 
