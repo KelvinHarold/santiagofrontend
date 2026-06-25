@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { FaUser, FaEnvelope, FaLock, FaEye, FaEyeSlash } from 'react-icons/fa';
 import axios from 'axios';
 import {useNavigate} from 'react-router-dom';
+import API_BASE_URL from '../config';
 
 export default function Register() {
   const [name, setName] = useState('');
@@ -20,7 +21,7 @@ export default function Register() {
     }
 
     try {
-      await axios.post('http://localhost:8000/api/register', { name, email, password,password_confirmation: confirmPassword, });
+      await axios.post(`${API_BASE_URL}/register`, { name, email, password,password_confirmation: confirmPassword, });
       setMessage('✅ Registration successful!');
     } catch (error) {
       setMessage('❌ Registration failed');

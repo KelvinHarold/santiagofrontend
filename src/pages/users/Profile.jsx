@@ -21,7 +21,11 @@ export default function Profile() {
 
   // Set avatar fallback or path
   const currentAvatar = user?.profile_picture
-    ? user.profile_picture
+    ? (user.profile_picture.startsWith('http')
+      ? user.profile_picture
+      : (API_BASE_URL === '/api'
+        ? user.profile_picture
+        : `${API_BASE_URL}${user.profile_picture}`))
     : `https://ui-avatars.com/api/?name=${encodeURIComponent(
         user?.name || "User"
       )}&background=3B82F6&color=fff&size=128`;

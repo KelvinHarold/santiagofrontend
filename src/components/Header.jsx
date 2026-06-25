@@ -6,6 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "../api";
+import API_BASE_URL from "../config";
 
 export default function Header({ onToggleSidebar }) {
   const { user, logout } = useAuth();
@@ -62,7 +63,11 @@ export default function Header({ onToggleSidebar }) {
   };
 
   const userAvatar = user?.profile_picture
-    ? user.profile_picture
+    ? (user.profile_picture.startsWith('http')
+      ? user.profile_picture
+      : (API_BASE_URL === '/api'
+        ? user.profile_picture
+        : `${API_BASE_URL}${user.profile_picture}`))
     : `https://ui-avatars.com/api/?name=${encodeURIComponent(
       user?.name || "User"
     )}&background=3B82F6&color=fff&size=64`;
