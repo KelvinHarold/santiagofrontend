@@ -81,7 +81,7 @@ export default function Sidebar({ isOpen, onClose }) {
 
   const sidebarWidth = collapsed ? "w-16" : "w-56";
   const sidebarClasses = isMobile
-    ? `fixed top-0 left-0 h-full bg-blue-800 shadow-2xl z-40 w-56 transform transition-all duration-300 ease-in-out ${
+    ? `absolute top-0 left-0 h-full bg-blue-800 shadow-2xl z-40 w-56 transform transition-all duration-300 ease-in-out ${
         isOpen ? "translate-x-0" : "-translate-x-full"
       }`
     : `relative h-full bg-blue-800 shadow-2xl z-40 transition-all duration-300 ease-in-out ${sidebarWidth}`;

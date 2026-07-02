@@ -1,0 +1,13 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /santiago/
+  RewriteRule ^index\.html$ - [L]
+
+  # Exclude backend from React Router rewrites
+  RewriteCond %{REQUEST_URI} !^/santiago/backend
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-l
+  RewriteRule . /santiago/index.html [L]
+</IfModule>
